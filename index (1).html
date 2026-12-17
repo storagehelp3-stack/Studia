@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff5fa">
+  <title>STUDIA — Study smarter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <section class="auth-card">
+      <div class="brand-mark">S</div>
+      <p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
+      <h1>STUDIA<span>.</span></h1>
+      <p class="muted">Study smarter. Understand deeper. Become better.</p>
+      <div class="auth-tabs">
+        <button class="tab active" data-auth-mode="login">Log in</button>
+        <button class="tab" data-auth-mode="signup">Create account</button>
+      </div>
+      <form id="auth-form">
+        <label>Email<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+        <button class="primary full" type="submit" id="auth-submit">Log in</button>
+      </form>
+      <button class="google-button full" id="google-login" type="button">Continue with Google</button>
+      <p id="auth-message" class="message" aria-live="polite"></p>
+      <p class="tiny muted">Your account is private. Never share your password.</p>
+    </section>
+  </div>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark small">S</span><span>STUDIA<span class="pink">.</span></span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav id="navigation">
+        <button class="nav-item active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+        <button class="nav-item" data-page="tutor">✦ <span>AI Tutor</span></button>
+        <button class="nav-item" data-page="tests">▤ <span>Test Generator</span></button>
+        <button class="nav-item" data-page="planner">▦ <span>Calendar & Planner</span></button>
+        <button class="nav-item" data-page="library">▧ <span>My Library</span></button>
+        <button class="nav-item" data-page="goals">♡ <span>Goals & Habits</span></button>
+        <button class="nav-item" data-page="progress">↗ <span>Progress</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <label class="theme-label" for="theme-select">Appearance</label>
+        <select id="theme-select">
+          <option value="pink">Soft pink</option><option value="white">White</option>
+          <option value="blue">Blue</option><option value="night">Night</option>
+        </select>
+        <button id="logout" class="logout">↪ Log out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><p class="eyebrow" id="today-label">YOUR STUDY SPACE</p><h2 id="page-title">Dashboard</h2></div>
+        <div class="profile-chip"><span class="avatar" id="avatar">S</span><span id="profile-email">Student</span></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="hero">
+          <div><p class="eyebrow">A LITTLE PROGRESS ADDS UP</p><h1>Make today count<span class="pink">.</span></h1><p>Small steps. Strong understanding. Your pace.</p></div>
+          <div class="hero-art">✿</div>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon">◷</span><p>Focus sessions</p><strong id="session-count">0</strong><small>Keep building your rhythm</small></article>
+          <article class="stat-card"><span class="stat-icon">✓</span><p>Tasks completed</p><strong id="task-count">0</strong><small>Every check counts</small></article>
+          <article class="stat-card"><span class="stat-icon">✦</span><p>Study streak</p><strong>Start today</strong><small>Your next chapter begins here</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR DAY</p><h3>Today's tasks</h3></div><button class="text-button" data-go="planner">View planner →</button></div>
+            <form id="task-form" class="inline-form"><input id="task-input" placeholder="Add a study task..." required><button class="primary" type="submit">Add</button></form>
+            <ul id="task-list" class="task-list"><li class="empty">Your tasks will appear here.</li></ul>
+          </article>
+          <article class="panel focus-panel"><p class="eyebrow">FOCUS CORNER</p><h3>Pomodoro timer</h3><div class="timer" id="timer">25:00</div><p class="muted" id="timer-status">Time to focus</p><div class="timer-actions"><button class="primary" id="timer-start">Start</button><button class="secondary" id="timer-reset">Reset</button></div><small class="muted">25 minutes focus · 5 minutes break</small></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-tutor">
+        <div class="page-intro"><p class="eyebrow">LEARN WITHOUT LIMITS</p><h1>AI Tutor <span class="pink">✦</span></h1><p>Ask questions, unpack difficult ideas, and learn step by step.</p></div>
+        <div class="panel notice"><strong>AI tutor connection is not set up yet.</strong><p>This area is ready for the STUDIA tutor interface. A secure AI backend still needs to be connected before it can answer questions. Never put a private AI API key in this website's code.</p></div>
+        <div class="panel"><h3>What are you working on?</h3><textarea placeholder="Write a question or describe a topic you want to understand..." disabled></textarea><button class="primary" disabled>Connect AI to start chatting</button></div>
+      </section>
+
+      <section class="page" id="page-tests">
+        <div class="page-intro"><p class="eyebrow">PRACTISE WITH PURPOSE</p><h1>Test Generator</h1><p>Build confidence by practising what you have learned.</p></div>
+        <div class="panel"><h3>Practice test setup</h3><p class="muted">The full AI test generator will be connected after the secure AI service is added.</p><div class="form-grid"><label>Subject<input placeholder="e.g. Math" disabled></label><label>Number of questions<select disabled><option>10 questions</option></select></label><label>Difficulty<select disabled><option>At my grade level</option></select></label><label>Time limit<select disabled><option>20 minutes</option></select></label></div><button class="primary" disabled>Generate practice test</button></div>
+      </section>
+
+      <section class="page" id="page-planner">
+        <div class="page-intro"><p class="eyebrow">PLAN AHEAD, STRESS LESS</p><h1>Calendar & Planner</h1><p>Keep track of the things that matter.</p></div>
+        <div class="panel"><h3>Add an event</h3><form id="event-form" class="form-grid"><label>Event name<input id="event-name" required placeholder="e.g. Science review"></label><label>Date<input id="event-date" type="date" required></label><label>Type<select id="event-type"><option>Study</option><option>Test</option><option>Assignment</option><option>Revision</option><option>Other</option></select></label><button class="primary align-end" type="submit">Add event</button></form></div>
+        <div class="panel"><h3>Upcoming events</h3><ul id="event-list" class="event-list"><li class="empty">No events added yet.</li></ul></div>
+      </section>
+
+      <section class="page" id="page-library">
+        <div class="page-intro"><p class="eyebrow">KEEP YOUR MATERIALS TOGETHER</p><h1>My Library</h1><p>Your notes and learning resources, all in one place.</p></div>
+        <div class="panel"><h3>Quick notes</h3><textarea id="notes" placeholder="Write or paste your notes here..."></textarea><button class="primary" id="save-notes">Save notes</button><span id="notes-message" class="message"></span></div>
+      </section>
+
+      <section class="page" id="page-goals">
+        <div class="page-intro"><p class="eyebrow">MAKE YOUR GOALS REAL</p><h1>Goals & Habits</h1><p>Turn your intentions into small, consistent actions.</p></div>
+        <div class="panel"><h3>My study goals</h3><p class="muted">Add goals to your daily task list from the Dashboard. More habit tracking is coming next.</p><button class="primary" data-go="dashboard">Go to dashboard</button></div>
+      </section>
+
+      <section class="page" id="page-progress">
+        <div class="page-intro"><p class="eyebrow">NOTICE HOW FAR YOU'VE COME</p><h1>Progress</h1><p>Your learning journey, one step at a time.</p></div>
+        <div class="panel"><h3>Your progress overview</h3><p class="muted">Your focus sessions and completed tasks will appear on your dashboard. Practice-test analytics will be added with the test generator.</p></div>
+      </section>
+      <footer>STUDIA · Study smarter. Understand deeper. Become better.</footer>
+    </main>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
