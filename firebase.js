@@ -14,15 +14,16 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyBoh_F-QXWMA7coS3QTBKELYZX5iE34UU",
+  apiKey: "AIzaSyBoh_F-QXWMA7coS3QTBKELYGZX5iE34UU",
   authDomain: "studia-a5c97.firebaseapp.com",
   projectId: "studia-a5c97",
   storageBucket: "studia-a5c97.firebasestorage.app",
   messagingSenderId: "848413286821",
   appId: "1:848413286821:web:f8b4eb401dda624cb1484c",
   measurementId: "G-91JTPDB1F6"
+};1F6"
 };
 
 const app = initializeApp(firebaseConfig);
